@@ -58,7 +58,12 @@ class FloatingService : Service() {
         val dm = resources.displayMetrics
         val img = ImageView(this)
         img.setImageResource(cats.random())
-        val size = Random.nextInt((dm.widthPixels * 0.12).toInt(), (dm.widthPixels * 0.5).toInt())
+
+        val size = Random.nextInt(
+            (dm.widthPixels * 0.65).toInt(),
+            (dm.widthPixels * 0.9).toInt()
+        )
+
         val lp = WindowManager.LayoutParams(
             size, size,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
@@ -68,10 +73,12 @@ class FloatingService : Service() {
         lp.gravity = Gravity.TOP or Gravity.START
         lp.x = Random.nextInt(0, (dm.widthPixels - size).coerceAtLeast(1))
         lp.y = Random.nextInt(0, (dm.heightPixels - size).coerceAtLeast(1))
+
         wm.addView(img, lp)
         views.add(img)
+
         scope.launch {
-            delay(Random.nextLong(1000, 4000))
+            delay(8000)
             runCatching { wm.removeView(img) }
             views.remove(img)
         }
