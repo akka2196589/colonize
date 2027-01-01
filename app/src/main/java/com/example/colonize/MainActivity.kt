@@ -23,10 +23,10 @@ class MainActivity : ComponentActivity() {
             var armed by remember { mutableStateOf(false) }
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Button(onClick = {
-                    if (!Settings.canDrawOverlays(this)) {
+                    if (!Settings.canDrawOverlays(this@MainActivity)) {
                         startActivity(Intent(
                             Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
-                            Uri.parse("package:$packageName")
+                            Uri.parse("package:${this@MainActivity.packageName}")
                         ))
                         armed = true
                     } else {
@@ -37,7 +37,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
             LaunchedEffect(armed) {
-                if (armed && Settings.canDrawOverlays(this)) {
+                if (armed && Settings.canDrawOverlays(this@MainActivity)) {
                     armed = false
                     launch()
                 }
